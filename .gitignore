@@ -222,3 +222,12 @@ __marimo__/
 # CSVs grandes do SIAFI mantidos apenas localmente
 /dados-siafi-2026-main/data/execucao.csv/execucao.csv
 /dados-siafi-2026-main/data/restos_pagar.csv/restos_pagar.csv
+
+# Relatórios e caches locais de análise do código, regeneráveis
+/graphify-out/
+
+# Pacotes de execução e memórias já publicados pelos geradores
+/outputs/**/execucoes/
+
+# Geometrias regionais derivadas da malha municipal e dos vínculos do SIGPlan
+/data/cache/geometrias-regionais/

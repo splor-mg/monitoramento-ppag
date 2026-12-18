@@ -32,7 +32,7 @@ def ler_tabela_11(caminho):
     return tabela
 
 
-def preparar_mapa(tabela, caminho_malha):
+def preparar_mapa(tabela, caminho_malha, *, malha_municipal=None):
     """Valida os valores municipais em memória e os associa à malha."""
     tabela = tabela[["codigo_ibge", "programado", "realizado"]].copy()
     tabela["codigo_ibge"] = codigo_texto(tabela["codigo_ibge"])
@@ -47,8 +47,9 @@ def preparar_mapa(tabela, caminho_malha):
         tabela[coluna] = pd.to_numeric(tabela[coluna], errors="raise")
         if not np.isfinite(tabela[coluna].to_numpy(dtype=float, na_value=np.nan)).all():
             raise ValueError(f"A coluna {coluna} contém valores ausentes ou inválidos.")
-    malha = carregar_malha_municipal(caminho_malha)
-    return juntar_dados_territoriais(malha, tabela, "codigo_ibge")
+    if malha_municipal is None:
+        malha_municipal = carregar_malha_municipal(caminho_malha)
+    return juntar_dados_territoriais(malha_municipal, tabela, "codigo_ibge")
 
 
 def desenhar_mapa(malha, coluna, cores, destino):

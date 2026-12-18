@@ -3,130 +3,19 @@
 import numpy as np
 import pandas as pd
 
-from src.config import N_MUNICIPIOS_MG, PASTA_DADOS
-from src.preparar import (
-    COLUNAS_PERIODO,
-    carregar_excel,
-    carregar_txt,
-    codigo_texto,
-    numero_decimal,
-    validar_periodo_monitoramento,
-)
+from src.config import GRUPOS, N_MUNICIPIOS_MG, PASTA_DADOS
+from src.preparar import carregar_excel, codigo_texto, numero_decimal
 
 
 N_MUNICIPIOS_IMRS = 50
 COD_IBGE = "codigo_ibge"
 COD_REGIAO = "codigo_regiao_intermediaria"
-GRUPOS = (
-    "Áreas Temáticas Finalísticas",
-    "Áreas Temáticas de Apoio e Suporte",
-    "Outros Poderes",
-)
 CHAVES_AREA = ["grupo_area_tematica", "area_tematica"]
 
-
-# Colunas do SIGPlan consultadas nesta seção.
-COLUNAS_SIGPLAN = {
-    "Código do Programa": "codigo_programa",
-    "Nome do Programa": "programa",
-    "Código da Área Temática": "codigo_area",
-    "Área Temática": "area_tematica",
-    "Código do Município IBGE": "codigo_ibge",
-    "Código da Região Geográfica Intermediária": "codigo_regiao_intermediaria",
-}
-EXCLUSAO_LOGICA_ACAO = "Exclusão Lógica da Ação"
 
 # O recorte de 2024 usado no RIM de 2026 (1º e 2º bimestres) seleciona
 # Presidente Olegário entre os três municípios com IMRS 0,225 no corte.
 DESEMPATE_IMRS_RIM = {2024: "3153400"}
-
-# Classificação do PPAG 2024–2027, conforme o parecer da ALMG sobre o PL 1496/2023.
-# Os códigos são os da exportação do SIGPlan. A área 15 agrega Outros Poderes.
-GRUPO_POR_AREA = {
-    **dict.fromkeys(["02", "03", "04", "05", "06", "07", "09", "10", "11"], GRUPOS[0]),
-    **dict.fromkeys(["01", "08", "12", "13", "14"], GRUPOS[1]),
-    "15": GRUPOS[2],
-}
-
-
-def _ler_localizadores(caminho, coluna_origem, coluna_valor, periodo=None):
-    """Lê os campos do SIGPlan e identifica o alcance de cada localizador."""
-    # Lê as chaves e o valor do exercício. No monitoramento, inclui as colunas
-    # de período para conferência. No planejamento, inclui a marca de exclusão.
-    colunas = {**COLUNAS_SIGPLAN, coluna_origem: coluna_valor}
-    campos_origem = COLUNAS_PERIODO if periodo else [EXCLUSAO_LOGICA_ACAO]
-    dados = carregar_txt(caminho, usecols=[*colunas, *campos_origem], dtype="string")
-
-    # Confere Ano Monitoramento, Mês Inicial = 1 e Mês Final = 2 × bimestre.
-    # Assim, a Despesa Realizada Total cobre janeiro até o fim do bimestre.
-    if periodo:
-        validar_periodo_monitoramento(dados, caminho, *periodo)
-    else:
-        # Remove da base de planejamento os localizadores de ações excluídas
-        # antes do rateio e das somas do programado nas três tabelas do IMRS.
-        excluida = dados[EXCLUSAO_LOGICA_ACAO].str.strip().str.casefold().eq("true")
-        dados = dados.loc[~excluida.fillna(False)]
-
-    # Mantém os campos de cálculo, com códigos como texto e valores numéricos.
-    dados = dados[list(colunas)].rename(columns=colunas)
-    for campo in COLUNAS_SIGPLAN.values():
-        dados[campo] = codigo_texto(dados[campo])
-    dados[coluna_valor] = numero_decimal(dados[coluna_valor])
-
-    # Planejamento usa códigos como 06AT06 e monitoramento usa 06. Normaliza
-    # para 06 e usa o código para atribuir o grupo da Área Temática.
-    dados["codigo_area"] = dados["codigo_area"].str.extract(r"^(\d{2})(?:AT\1)?$", expand=False)
-    dados["grupo_area_tematica"] = dados["codigo_area"].map(GRUPO_POR_AREA)
-
-    # Códigos 3199901–3199913 representam regiões intermediárias. O código
-    # 3199999 representa o estado. Confere se o sufixo dos códigos regionais
-    # coincide com a Região Geográfica Intermediária informada. Os demais
-    # códigos seguem como municipais para conferência com a base populacional.
-    ibge = dados["codigo_ibge"]
-    regional = ibge.str.fullmatch(r"31999(?:0[1-9]|1[0-3])", na=False)
-    estadual = ibge.eq("3199999").fillna(False)
-    regiao_esperada = ibge.loc[regional].str[-2:].str.lstrip("0")
-    regiao_informada = dados.loc[regional, "codigo_regiao_intermediaria"].str.lstrip("0")
-    if not regiao_informada.eq(regiao_esperada).fillna(False).all():
-        raise ValueError(f"{caminho.name} contém localizador regional com código de região divergente.")
-    dados["codigo_regiao_intermediaria"] = dados["codigo_regiao_intermediaria"].str.lstrip("0")
-    dados["tipo_localizador"] = "municipal"
-    dados.loc[regional, "tipo_localizador"] = "regional"
-    dados.loc[estadual, "tipo_localizador"] = "estadual"
-    return dados
-
-
-def _ler_populacao(caminho, planejamento, monitoramento):
-    """Associa a população dos municípios de MG à região registrada no SIGPlan."""
-    # A referência é a estimativa municipal do IBGE fornecida para o projeto,
-    # correspondente à aba pop_2025_ibge da planilha manual. O código IBGE
-    # combina o código da UF com os cinco dígitos municipais.
-    colunas = ["UF", "COD. UF", "COD. MUNIC", "NOME DO MUNICÍPIO", "POPULAÇÃO ESTIMADA"]
-    dados = carregar_excel(caminho, sheet_name="Municípios", header=1, usecols=colunas, dtype="string")
-    mg = dados.loc[dados["UF"].eq("MG")].copy()
-    populacao = pd.DataFrame({
-        "codigo_ibge": mg["COD. UF"].str.strip() + mg["COD. MUNIC"].str.strip().str.zfill(5),
-        "municipio": mg["NOME DO MUNICÍPIO"].str.strip(),
-        "populacao": numero_decimal(mg["POPULAÇÃO ESTIMADA"]),
-    })
-
-    # Os registros municipais dos dois arquivos já contêm a região. Remove
-    # repetições e valida que cada município tem uma única região intermediária.
-    # Mantém todos os municípios do IBGE para formar a referência populacional.
-    chaves = ["codigo_ibge", "codigo_regiao_intermediaria"]
-    vinculos = pd.concat([
-        planejamento.loc[planejamento["tipo_localizador"].eq("municipal"), chaves],
-        monitoramento.loc[monitoramento["tipo_localizador"].eq("municipal"), chaves],
-    ]).drop_duplicates()
-    return populacao.merge(vinculos, on="codigo_ibge", how="left", validate="one_to_one")
-
-
-def carregar_populacao(ano_populacao, planejamento, monitoramento):
-    """Lê a estimativa municipal do IBGE, comum ao IMRS e à Regionalização."""
-    externas = PASTA_DADOS / "raw" / "externas"
-    arquivo = f"estimativa_dou_{ano_populacao}.xls"
-    return _ler_populacao(externas / arquivo, planejamento, monitoramento)
-
 
 def _ler_imrs(caminho, ano_imrs):
     """Lê o índice municipal da edição usada para definir o recorte."""
@@ -161,25 +50,15 @@ def _padronizar_areas(planejamento, monitoramento):
         base["area_tematica"] = base["codigo_area"].map(nomes["area_tematica"])
 
 
-def carregar_bases_imrs(ano, bimestre, ano_imrs, ano_populacao):
-    """Retorna as quatro bases prontas para as tabelas 9, 10 e 11."""
-    raw = PASTA_DADOS / "raw"
-    externas = raw / "externas"
-    planejamento = _ler_localizadores(
-        raw / "planejamento" / "localizadores_todos_planejamento.txt",
-        f"Previsão Orçamentária {ano}",
-        "previsao_orcamentaria",
-    )
-    monitoramento = _ler_localizadores(
-        raw / "monitoramento" / f"{bimestre}bim" / "localizadores_monitoramento.txt",
-        f"Despesa Realizada Total {ano}",
-        "despesa_realizada_total",
-        periodo=(ano, bimestre),
-    )
+def preparar_bases_imrs(territoriais, ano_imrs):
+    """Adapta as bases territoriais e acrescenta a edição do índice."""
+    # A padronização substitui a coluna de nomes somente nestas cópias.
+    planejamento = territoriais.planejamento.copy(deep=False)
+    monitoramento = territoriais.monitoramento.copy(deep=False)
     _padronizar_areas(planejamento, monitoramento)
-    populacao = carregar_populacao(ano_populacao, planejamento, monitoramento)
+    externas = PASTA_DADOS / "raw" / "externas"
     imrs = _ler_imrs(externas / "IMRS-consulta-indicadores.xlsx", ano_imrs)
-    return planejamento, monitoramento, populacao, imrs
+    return planejamento, monitoramento, territoriais.populacao, imrs
 
 
 def classificar_areas(base):

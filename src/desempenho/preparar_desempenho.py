@@ -3,12 +3,12 @@
 import numpy as np
 import pandas as pd
 
-from src.config import PASTA_DADOS
-from src.preparar import COLUNAS_PERIODO, carregar_txt, codigo_texto, numero_decimal, validar_periodo_monitoramento
+from src.preparar import numero_decimal
+from src.preparar_acoes import CAMPOS_CHAVE_ACAO, normalizar_codigo_sigplan
+from src.preparar_territorio import carregar_localizadores_monitoramento, colunas_despesa_desempenho
 
 
-MESES = ("Fev", "Abr", "Jun", "Ago", "Out", "Dez")
-CHAVES = ["codigo_uo", "codigo_acao"]
+CHAVES = list(CAMPOS_CHAVE_ACAO.values())
 INTERVALOS = ["Sem meta estabelecida", "Sem execução", "Crítico", "Satisfatório", "Subestimado"]
 GRUPOS_IAG = {"0": "demais", "1": "estrategicos"}
 
@@ -27,40 +27,13 @@ def classificar_desempenho(programado, realizado):
     return taxa, intervalo
 
 
-def carregar_acoes_desempenho(ano, bimestre):
-    """Lê ações e localizadores do período e devolve uma linha por UO e ação."""
-    if bimestre not in range(1, 7):
-        raise ValueError("O bimestre deve estar entre 1 e 6.")
-    pasta = PASTA_DADOS / "raw" / "monitoramento" / f"{bimestre}bim"
-    campos_chave = {
-        "Código da Unidade Orçamentária Responsável pela Ação": "codigo_uo",
-        "Código da Ação": "codigo_acao",
-    }
-    campos = {
-        **campos_chave,
-        "Título da Ação": "acao",
-        "Código do Tipo de Ação": "codigo_tipo_acao",
-        "Código do Identificador de Ação Governamental (IAG)": "iag",
-        f"Previsão Orçamentária {ano} (LOA)": "previsao_orcamentaria_loa",
-        f"Fis Programado Inicial de Jan  a {MESES[bimestre - 1]}": "meta_fisica_periodo",
-        f"Realização Física {ano}": "realizado_fisico",
-        "Total Prog. Inicial Outras Desp.": "programado_orcamentario_periodo",
-    }
-    caminho = pasta / "acoes_monitoramento.txt"
-    acoes = carregar_txt(caminho, usecols=[*campos, *COLUNAS_PERIODO], dtype="string")
-    validar_periodo_monitoramento(acoes, caminho, ano, bimestre)
-    acoes = acoes.rename(columns=campos)[list(campos.values())]
-
-    # Conserva as chaves em colunas separadas, retirando zeros de preenchimento
-    # de modo igual nas duas bases. Uma ação deve aparecer uma vez no período.
-    for coluna in [*CHAVES, "codigo_tipo_acao", "iag"]:
-        acoes[coluna] = codigo_texto(acoes[coluna]).str.replace(r"^0+(?=\d)", "", regex=True)
-    if acoes[CHAVES].isna().any().any() or acoes.duplicated(CHAVES).any():
-        raise ValueError("Há UO/ação ausente ou repetida na base de ações.")
+def preparar_acoes_desempenho(acoes, ano, bimestre, *, localizadores=None):
+    """Classifica ações e apropria Investimento e Outros de localizadores do período."""
+    numericas = ["meta_fisica_periodo", "realizado_fisico", "programado_orcamentario_periodo"]
+    colunas = [*CHAVES, "acao", "codigo_tipo_acao", "iag", "programado_anual", *numericas]
+    acoes = acoes[colunas].rename(columns={"programado_anual": "previsao_orcamentaria_loa"})
     if not acoes["iag"].isin(GRUPOS_IAG).all() or acoes["codigo_tipo_acao"].isna().any():
         raise ValueError("Há IAG desconhecido ou Tipo de Ação ausente.")
-    numericas = ["previsao_orcamentaria_loa", "meta_fisica_periodo", "realizado_fisico",
-                 "programado_orcamentario_periodo"]
     for coluna in numericas:
         acoes[coluna] = numero_decimal(acoes[coluna])
     if not np.isfinite(acoes["previsao_orcamentaria_loa"].to_numpy(dtype=float, na_value=np.nan)).all():
@@ -68,13 +41,14 @@ def carregar_acoes_desempenho(ano, bimestre):
 
     # Cada localizador contribui com Investimento + Outros. A parcela de
     # Pessoal e Auxílios fica fora desta soma, como na planilha de desempenho.
-    valores = [f"Despesa Realizada Investimento {ano}", f"Despesa Realizada Outros {ano}"]
-    caminho = pasta / "localizadores_monitoramento.txt"
-    localizadores = carregar_txt(caminho, usecols=[*campos_chave, *valores, *COLUNAS_PERIODO], dtype="string")
-    validar_periodo_monitoramento(localizadores, caminho, ano, bimestre)
-    localizadores = localizadores.rename(columns=campos_chave)
+    valores = colunas_despesa_desempenho(ano)
+    if localizadores is None:
+        localizadores = carregar_localizadores_monitoramento(
+            ano, bimestre, incluir_territoriais=False, incluir_desempenho=True,
+        )
+    localizadores = localizadores[[*CAMPOS_CHAVE_ACAO, *valores]].rename(columns=CAMPOS_CHAVE_ACAO)
     for coluna in CHAVES:
-        localizadores[coluna] = codigo_texto(localizadores[coluna]).str.replace(r"^0+(?=\d)", "", regex=True)
+        localizadores[coluna] = normalizar_codigo_sigplan(localizadores[coluna])
     for coluna in valores:
         localizadores[coluna] = numero_decimal(localizadores[coluna])
     if localizadores[CHAVES + valores].isna().any().any():

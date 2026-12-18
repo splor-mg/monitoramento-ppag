@@ -151,7 +151,7 @@ Registro de monitoramento associado a um localizador (valor vinculado a uma terr
 
 ### Descrição e fonte
 
-CSV de execução do SIAFI, disponível em `dados-siafi-2026-main/data/execucao.csv/execucao.csv`. Fornece o realizado mensal usado na Tabela 12, acumulado de janeiro até o fim do bimestre selecionado.
+A Tabela 12 usa a exportação mensal do BO em `data/raw/monitoramento/despesa_de_pessoal_executada_<ano>.csv`. Os campos dessa exportação estão nas [regras da Tabela 12](regras_despesa_pessoal_auxilios.md). A base bruta do SIAFI em `dados-siafi-2026-main/data/execucao.csv/execucao.csv` permite conciliar o realizado do BO.
 
 ### Unidade de observação
 

@@ -1,8 +1,12 @@
-"""Executa as tabelas do IMRS, confere os totais e prepara o relatório."""
+"""Calcula e confere as tabelas do IMRS e publica as planilhas e os mapas."""
 
 from math import isclose
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
+from src.config import PASTA_DADOS
 from src.exportacao.excel import exportar_excel
+from src.exportacao.parquet import salvar_bases_processadas
 from src.imrs.preparar_imrs import (
     calcular_pesos_populacionais,
     calcular_valores_imrs,
@@ -12,10 +16,11 @@ from src.imrs.preparar_imrs import (
 from src.imrs.tabela_09 import gerar_tabela_9
 from src.imrs.tabela_10 import PERCENTUAIS, gerar_tabela_10
 from src.imrs.tabela_11 import gerar_tabela_11
+from src.imrs.texto import agregar_areas
+from src.texto_rim.comum import Periodo
 
 
 COLUNAS_VALORES = ["programado", "realizado"]
-MESES = ("Fev", "Abr", "Jun", "Ago", "Out", "Dez")
 
 
 def gerar_tabelas_imrs(planejamento, monitoramento, populacao, imrs, *, bases_processadas=None):
@@ -90,10 +95,11 @@ def _dividir(valor, total):
 
 def montar_quadros(tabelas, ano, bimestre):
     """Devolve cabeçalhos, larguras relativas e linhas para Excel e Word."""
-    periodo = f"Jan–{MESES[bimestre - 1]}"
+    periodo = Periodo(ano, bimestre).janela_curta
     moeda = (f"Programado PPAG {ano} (R$)", f"Realizado {periodo} (R$)")
     programas, areas, municipios = (tabelas[f"Tabela {n}"] for n in (9, 10, 11))
-    programado, realizado = areas[["programado", "realizado"]].sum()
+    subtotais, totais = agregar_areas(areas)
+    programado, realizado = totais
     linhas_9 = [("dado", (codigo, nome, a, b)) for codigo, nome, a, b in programas.itertuples(index=False, name=None)]
     linhas_9.append(("total", ("", "Total Geral", programado, realizado)))
 
@@ -103,7 +109,7 @@ def montar_quadros(tabelas, ano, bimestre):
         for linha in bloco.drop(columns="grupo_area_tematica").itertuples(index=False, name=None):
             linhas_10.append(("dado", linha))
         if grupo != "Outros Poderes":
-            a, b = bloco[["programado", "realizado"]].sum()
+            a, b = subtotais.loc[grupo]
             linhas_10.append(("total", ("Subtotal", a, b, _dividir(b, b), _dividir(b, realizado), _dividir(b, a))))
     linhas_10.append(("total", ("Total Geral", programado, realizado, _dividir(realizado, realizado),
                                 _dividir(realizado, realizado), _dividir(realizado, programado))))
@@ -121,3 +127,43 @@ def montar_quadros(tabelas, ano, bimestre):
                       (34, 17, 17, 12, 12, 8), linhas_10),
         "Tabela 11": (("codigo_ibge", "Município", *moeda), (13, 47, 20, 20), linhas_11),
     }
+
+
+def gerar_imrs(
+    ano, bimestre, ano_imrs, ano_populacao, caminho, *, bases,
+    malha_municipal=None, pasta_processados=None,
+):
+    """Calcula e publica o pacote completo do IMRS com as bases fornecidas."""
+    from src.imrs.mapas import gerar_mapas_tabela
+
+    processadas = {}
+    tabelas, memoria = gerar_tabelas_imrs(*bases, bases_processadas=processadas)
+    quadros = montar_quadros(tabelas, ano, bimestre)
+
+    # As três abas do RIM trazem os totais já conferidos. A memória registra
+    # a origem de cada parcela municipal, regional e estadual da Tabela 11.
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    # Prepara os arquivos do IMRS antes de gravá-los no destino final.
+    with TemporaryDirectory(dir=caminho.parent) as pasta_temporaria:
+        temporario = Path(pasta_temporaria) / caminho.name
+        exportar_tabelas_imrs({**tabelas, "Memória Tabela 11": memoria}, temporario, quadros=quadros)
+        # Reaproveita o resultado municipal diretamente em memória.
+        arquivos_mapa = gerar_mapas_tabela(
+            tabelas["Tabela 11"], ano, bimestre, Path(pasta_temporaria), malha_municipal=malha_municipal,
+        )
+        temporario.replace(caminho)
+        for arquivo in arquivos_mapa:
+            arquivo.replace(caminho.parent / arquivo.name)
+
+    # Registra as etapas da mesma execução, identificadas pelas referências
+    # usadas no relatório. As tabelas já foram calculadas em memória.
+    raiz = pasta_processados if pasta_processados is not None else PASTA_DADOS / "processed"
+    pasta = raiz / "imrs" / str(ano) / f"{bimestre}bim"
+    registros = salvar_bases_processadas(processadas, pasta / f"imrs_{ano_imrs}_pop_{ano_populacao}")
+    if pasta_processados is None:
+        print(f"IMRS {ano_imrs} e população {ano_populacao} | RIM {ano}, {bimestre}º bimestre")
+        print(f"Arquivo gerado: {caminho}")
+        for arquivo in arquivos_mapa:
+            print(f"Mapa gerado: {caminho.parent / arquivo.name}")
+        print(f"DataFrames registrados: {registros}")
+    return tabelas

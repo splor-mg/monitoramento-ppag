@@ -3,43 +3,39 @@
 import numpy as np
 import pandas as pd
 
-from src.config import N_MUNICIPIOS_MG, PASTA_DADOS
-from src.imrs.preparar_imrs import _ler_localizadores, carregar_populacao
-from src.preparar import carregar_txt, codigo_texto
+from src.config import N_MUNICIPIOS_MG
+from src.preparar import codigo_texto
 
 
 CODIGO = "codigo_regiao_intermediaria"
 NOME = "regiao_intermediaria"
+GRAFIAS_REGIONAIS = {
+    "Região Intermediária de Juíz de Fora": "Região Intermediária de Juiz de Fora",
+    "Juíz de Fora": "Juiz de Fora",
+}
 # Referência aprovada para este bloco: estimativa municipal IBGE de 2025.
 # O total é uma conferência da edição, não um denominador imposto ao rateio.
 ANO_POPULACAO_PADRAO = 2025
 POPULACAO_MG_ESPERADA = 21_393_441
 
 
-def carregar_bases_regionalizacao(ano, bimestre, ano_populacao=ANO_POPULACAO_PADRAO):
-    """Retorna planejamento elegível, monitoramento e população municipal."""
-    if bimestre not in range(1, 7):
-        raise ValueError("O bimestre deve estar entre 1 e 6.")
-    raw = PASTA_DADOS / "raw"
-    caminho = raw / "planejamento" / "localizadores_todos_planejamento.txt"
-    # Reutiliza a leitura territorial do IMRS. No programado, desconsidera
-    # Exclusão Lógica da Ação = True antes de somar qualquer localizador.
-    planejamento = _ler_localizadores(caminho, f"Previsão Orçamentária {ano}", "programado")
-    monitoramento = _ler_localizadores(
-        raw / "monitoramento" / f"{bimestre}bim" / "localizadores_monitoramento.txt",
-        f"Despesa Realizada Total {ano}", "executado", periodo=(ano, bimestre),
-    )
-    populacao = carregar_populacao(ano_populacao, planejamento, monitoramento)
+def preparar_bases_regionalizacao(territoriais):
+    """Adapta as medidas financeiras e acrescenta os nomes das regiões."""
+    planejamento = territoriais.planejamento.rename(columns={"previsao_orcamentaria": "programado"})
+    monitoramento = territoriais.monitoramento.rename(columns={"despesa_realizada_total": "executado"})
     # Os nomes ficam associados ao código do SIGPlan. Esse vínculo permite
     # formar a malha regional a partir da malha municipal, sem trocar códigos.
-    nomes = carregar_txt(caminho, usecols=["Código da Região Geográfica Intermediária", "Região Geográfica Intermediária"], dtype="string")
-    nomes.columns = [CODIGO, NOME]
-    nomes[CODIGO] = codigo_texto(nomes[CODIGO]).str.lstrip("0")
-    nomes[NOME] = codigo_texto(nomes[NOME])
+    nomes = territoriais.nomes_regioes
+    if nomes is None:
+        raise ValueError("A preparação territorial deve incluir os nomes das regiões para a Regionalização.")
+    nomes = nomes.assign(**{
+        CODIGO: codigo_texto(nomes[CODIGO]).str.lstrip("0"),
+        NOME: codigo_texto(nomes[NOME]).replace(GRAFIAS_REGIONAIS),
+    })
     nomes = nomes.loc[nomes[CODIGO].isin([str(n) for n in range(1, 14)])].drop_duplicates()
     if nomes[CODIGO].duplicated().any() or len(nomes) != 13 or nomes.isna().any().any():
         raise ValueError("A referência precisa identificar as 13 regiões com um nome por código.")
-    populacao = populacao.merge(nomes, on=CODIGO, how="left", validate="many_to_one")
+    populacao = territoriais.populacao.merge(nomes, on=CODIGO, how="left", validate="many_to_one")
     if len(populacao) != N_MUNICIPIOS_MG or populacao["codigo_ibge"].duplicated().any():
         raise ValueError("A população deve identificar os 853 municípios de MG uma vez.")
     if populacao.isna().any().any() or not np.isfinite(populacao["populacao"].to_numpy(dtype=float)).all():

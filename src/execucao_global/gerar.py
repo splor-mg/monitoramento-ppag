@@ -7,8 +7,11 @@ import numpy as np
 
 from src.config import PASTA_DADOS, PASTA_SAIDAS
 from src.exportacao.excel import exportar_excel
-from src.preparar import salvar_bases_processadas
-from .preparar_global import VALORES, carregar_acoes_global
+from src.exportacao.execucao import publicar_rodada
+from src.exportacao.nomes import nome_produto
+from src.exportacao.parquet import salvar_bases_processadas
+from src.preparar_acoes import carregar_acoes_monitoramento
+from .preparar_global import VALORES, preparar_acoes_global
 from .tabela_01 import gerar_tabela_1
 from .tabela_02 import gerar_tabela_2
 from .tabela_03 import gerar_tabela_3
@@ -29,16 +32,18 @@ def gerar_tabelas_global(acoes):
     return tabelas
 
 
-def gerar_global(ano, bimestre, saida=None):
-    acoes = carregar_acoes_global(ano, bimestre)
+def gerar_global(ano, bimestre, saida=None, *, acoes=None, pasta_processados=None):
+    if acoes is None:
+        acoes = preparar_acoes_global(carregar_acoes_monitoramento(ano, bimestre, incluir_global=True))
     tabelas = gerar_tabelas_global(acoes)
-    pasta = Path(saida) if saida else PASTA_SAIDAS / f"Global_{ano}_{bimestre}bim"
+    pasta = Path(saida) if saida else PASTA_SAIDAS / str(ano)
     pasta.mkdir(parents=True, exist_ok=True)
     formatos = dict.fromkeys(VALORES, "#,##0.00")
     formatos.update(dict.fromkeys(["analise_vertical", "execucao_anual", "execucao_periodo"], "0.00%"))
-    exportar_excel(tabelas, pasta / f"Global_{ano}_{bimestre}bim.xlsx", formatos=formatos)
+    exportar_excel(tabelas, pasta / nome_produto(ano, bimestre, "tabelas_global"), formatos=formatos)
     memoria = {"acoes": acoes, **{f"tabela_{n}": t for n, t in enumerate(tabelas.values(), 1)}}
-    salvar_bases_processadas(memoria, PASTA_DADOS / "processed" / "global" / str(ano) / f"{bimestre}bim")
+    raiz = pasta_processados if pasta_processados is not None else PASTA_DADOS / "processed"
+    salvar_bases_processadas(memoria, raiz / "global" / str(ano) / f"{bimestre}bim")
     return tabelas
 
 
@@ -49,7 +54,10 @@ if __name__ == "__main__":
     parser.add_argument("--saida", type=Path, help="Pasta de saída do Excel.")
     args = parser.parse_args()
     try:
-        gerar_global(**vars(args))
-        print(f"Execução Global gerada para {args.ano}, bimestre {args.bimestre}.")
+        pasta_saida = args.saida or PASTA_SAIDAS / str(args.ano)
+        with publicar_rodada(
+            pasta_saida, PASTA_DADOS / "processed", ano=args.ano, bimestre=args.bimestre, blocos=("global",),
+        ) as rodada:
+            gerar_global(args.ano, args.bimestre, rodada.produtos, pasta_processados=rodada.memorias)
     except (OSError, ValueError) as erro:
         parser.exit(1, f"Erro: {erro}\n")

@@ -2,12 +2,19 @@
 
 import pandas as pd
 
-from src.desempenho.grafico_01 import desenhar_colunas
 from src.desempenho.preparar_desempenho import INTERVALOS
 
 
-def gerar_grafico_2(tabela_6, caminho):
-    """Devolve os percentuais do gráfico e grava quatro grupos de colunas."""
+CORES_GRAFICO_2 = {
+    "Sem execução": "#e5813a",
+    "Crítico": "#f8c226",
+    "Satisfatório": "#74ac4b",
+    "Subestimado": "#984b18",
+}
+
+
+def calcular_grafico_2(tabela_6):
+    """Calcula os percentuais do Gráfico 2 por dimensão e grupo de IAG."""
     quantidades = tabela_6.set_index("intervalo_desempenho").loc[INTERVALOS[1:]]
     linhas = []
     nomes = []
@@ -18,6 +25,4 @@ def gerar_grafico_2(tabela_6, caminho):
             serie = quantidades[f"qtd_acoes_validas_{dimensao}_{grupo}"]
             linhas.append(serie / serie.sum() if serie.sum() else serie.astype(float) * float("nan"))
             nomes.append(f"{rotulo}\n{nome}")
-    dados = pd.DataFrame(linhas, index=nomes)
-    desenhar_colunas(dados, caminho)
-    return dados
+    return pd.DataFrame(linhas, index=nomes)

@@ -3,8 +3,8 @@
 from .cartografia import CORES_GLOBAIS, desenhar_indicador
 
 
-def gerar_mapa_3(municipios, regioes, tabela_7, destino):
+def gerar_mapa_3(municipios, regioes, tabela_7, destino, *, desenho=None):
     # Usa o Executado até o bimestre, incluindo as parcelas territoriais
     # apropriadas. Os limites da escala são calculados para este indicador.
     return desenhar_indicador(municipios, regioes, tabela_7, "executado", CORES_GLOBAIS,
-                             "R$ bilhões", 1_000_000_000, destino)
+                             "R$ bilhões", 1_000_000_000, destino, desenho=desenho)

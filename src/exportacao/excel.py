@@ -4,7 +4,7 @@ import pandas as pd
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-from src.exportacao.estilo import AZUL, AZUL_CLARO, ELABORACAO, FONTE, NOTA_PODERES
+from src.exportacao.estilo import AZUL, AZUL_CLARO, ELABORACAO, FONTE, FONTE_PESSOAL, FORMATOS_COLUNAS_RIM, NOTA_PODERES
 
 
 def exportar_excel(tabelas, caminho, formatos=None, *, quadros=None):
@@ -57,7 +57,8 @@ def formatar_aba_rim(aba, quadro):
     if aba.title == "Tabela 11":
         aba.column_dimensions["A"].hidden = True
 
-    numericas = {9: (3, 4), 10: (2, 3, 4, 5, 6), 11: (3, 4)}[int(aba.title[-2:])]
+    formatos = FORMATOS_COLUNAS_RIM[aba.title]
+    numericas = {i for i, formato in enumerate(formatos, start=1) if formato}
     faixa = 0
     for n, (tipo, valores) in enumerate([("cabecalho", cabecalho), *linhas], start=1):
         if n > 1:
@@ -73,7 +74,7 @@ def formatar_aba_rim(aba, quadro):
                 horizontal="center" if escura else "right" if celula.column in numericas else "left",
             )
             if not escura and celula.column in numericas:
-                celula.number_format = PERCENTUAL if aba.title == "Tabela 10" and celula.column >= 4 else MOEDA
+                celula.number_format = PERCENTUAL if formatos[celula.column - 1] == "percentual" else MOEDA
             if tipo == "total":
                 celula.border = Border(top=Side(style="thin", color=AZUL))
         if tipo == "grupo":
@@ -86,7 +87,8 @@ def formatar_aba_rim(aba, quadro):
             aba.row_dimensions[n].height = 29 if maior > 1 else 16
             faixa += 1
 
-    for nota in (FONTE, ELABORACAO, *((NOTA_PODERES,) if aba.title == "Tabela 10" else ())):
+    fonte = FONTE_PESSOAL if aba.title == "Tabela 12" else FONTE
+    for nota in (fonte, ELABORACAO, *((NOTA_PODERES,) if aba.title == "Tabela 10" else ())):
         primeira = 2 if aba.title == "Tabela 11" else 1
         linha = aba.max_row + 1
         aba.cell(linha, primeira, nota).font = Font(name="Arial", size=9)

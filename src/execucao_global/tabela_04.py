@@ -1,6 +1,6 @@
 """Tabela 4 — Programado e Realizado por função orçamentária."""
 
-from .calculos import acrescentar_total, agregar, calcular_indicadores
+from .calculos import agregar, finalizar_tabela
 
 
 def gerar_tabela_4(acoes):
@@ -8,5 +8,4 @@ def gerar_tabela_4(acoes):
     # quando existir e mantém funções com execução e programação zero.
     detalhes = agregar(acoes, ["codigo_funcao", "funcao"])
     detalhes = detalhes.sort_values("codigo_funcao", key=lambda c: c.astype(int))
-    tabela = acrescentar_total(detalhes, "funcao")
-    return calcular_indicadores(tabela, detalhes["realizado"].sum())
+    return finalizar_tabela(detalhes, "funcao")

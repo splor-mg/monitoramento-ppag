@@ -24,3 +24,9 @@ def acrescentar_total(detalhes, coluna_nome, nome="Total Geral"):
     total = detalhes[VALORES].sum().to_dict()
     total[coluna_nome] = nome
     return pd.concat([detalhes, pd.DataFrame([total])], ignore_index=True)
+
+
+def finalizar_tabela(detalhes, coluna_nome):
+    """Acrescenta o total geral e usa o realizado dos detalhes como referência."""
+    tabela = acrescentar_total(detalhes, coluna_nome)
+    return calcular_indicadores(tabela, detalhes["realizado"].sum())

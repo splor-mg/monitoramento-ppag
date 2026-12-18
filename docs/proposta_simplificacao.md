@@ -8,17 +8,13 @@ A programação e a execução financeira continuam referentes a 2026. O índice
 
 Foram corrigidos a leitura da população, os padrões dos geradores, as regras, o dicionário e o README. A leitura de projeções populacionais introduzida anteriormente foi retirada. Os Excel e PNG anteriores não foram regenerados.
 
-## 2. Alterações propostas, ainda não implementadas
+## 2. Simplificações implementadas e propostas
 
-### 2.1. Reunir a preparação compartilhada
+### 2.1. Preparação compartilhada
 
-**Hoje:** o leitor de localizadores, a população e a classificação de áreas ficam no IMRS. A Regionalização importa esse leitor e trata campos de programa e área que não utiliza; depois relê o planejamento para obter os nomes das regiões. Global e Desempenho repetem parte da leitura e padronização das ações.
+**Implementado.** `src/preparar_acoes.py` reúne a leitura das ações. `src/preparar_territorio.py` reúne localizadores e população. A execução conjunta lê ações, planejamento, localizadores de monitoramento, população e malha uma vez. Os nomes regionais vêm do planejamento completo, e IMRS e Regionalização compartilham a malha projetada.
 
-**Proposta:** criar um módulo comum `src/bases.py` para ler e preparar ações, localizadores e população. Cada bloco pede os campos necessários. Manter `src/preparar.py` com leitura básica, conversão numérica, validação de período e gravação das memórias. Os preparadores dos blocos ficam responsáveis por seus recortes e cálculos específicos.
-
-**Resultado:** o planejamento traz código e nome da região na mesma leitura; a Regionalização não prepara áreas temáticas. Espaços, zeros de preenchimento e números são normalizados uma vez na entrada. As validações de período, chaves e totais continuam.
-
-**Arquivos envolvidos:** `src/preparar.py`, `src/imrs/preparar_imrs.py`, `src/regionalizacao/preparar_regionalizacao.py`, `src/execucao_global/preparar_global.py` e `src/desempenho/preparar_desempenho.py`.
+As medidas financeiras continuam específicas. O Desempenho usa Investimento e Outros dos localizadores; IMRS e Regionalização usam a despesa total. A Regionalização avulsa confere apenas a LOA e o realizado das ações, sem depender das classificações da Execução Global.
 
 ### 2.2. Explicitar a referência populacional
 
@@ -28,31 +24,25 @@ Foram corrigidos a leitura da população, os padrões dos geradores, as regras,
 
 **Resultado:** fica explícito qual população gerou cada peso. A mudança de referência ocorre nessa configuração e aparece na memória da execução. Nenhum coeficiente populacional é digitado manualmente.
 
-### 2.3. Retirar a conversão genérica paralela
+### 2.3. Conversão genérica retirada em 17/12/2026
 
-**Hoje:** `converter_bases_raw` e `converter_para_parquet` convertem arquivos brutos para Parquet, mas os geradores não consomem essas cópias. A leitura genérica usa a primeira aba dos Excel, sem selecionar a aba e os cabeçalhos próprios de cada base.
+**Implementado:** removidos `converter_bases_raw`, `converter_para_parquet` e a entrada duplicada `src/preparar_dados.py`. Não havia consumidores desse fluxo nos geradores atuais. Também foram retirados `carregar_csv` e `padronizar_colunas`, sem chamadas no código consultado, e as constantes exclusivas da conversão.
 
-**Proposta:** retirar esse caminho de conversão da rotina de produção e sua entrada duplicada `src/preparar_dados.py`. Preservar `salvar_bases_processadas`, que registra os DataFrames efetivamente usados no cálculo.
+`salvar_bases_processadas`, os leitores usados pelos blocos e todas as regras de cálculo foram preservados. O fluxo vigente é: arquivos brutos → preparação → cálculo → produtos e memória. Os itens restantes desta seção continuam sendo propostas, salvo indicação explícita.
 
-**Resultado:** manter um fluxo: arquivos brutos → preparação → cálculo → produtos e memória. As 13 cópias solicitadas para o IMRS continuam disponíveis; não haverá uma segunda preparação criada só para gravar arquivos.
+### 2.4. Separar cálculo e exportação com produtos fixos
 
-### 2.4. Escolher os produtos a gerar
+**Decisão atual:** cada demonstrativo gera sempre seu conjunto completo de componentes. O IMRS inclui as Tabelas 9 a 11 e os Mapas 6 e 7. A Regionalização inclui as Tabelas 7 e 8 e os Mapas 1 a 5. O Desempenho inclui as Tabelas 5 e 6 e os Gráficos 1 e 2.
 
-**Hoje:** `main.py` gera texto e Word mesmo quando o interesse é o Excel. Na Regionalização, gerar as tabelas exige carregar a malha e produzir cinco mapas.
+**Implementado.** O `main.py` reúne as bases comuns e chama os geradores. Cada bloco calcula e confere seus DataFrames em memória antes da gravação dos produtos. O IMRS coordena sua própria entrega. No Desempenho, o mesmo resultado calculado serve aos gráficos e à memória Parquet. Os Parquets são gravados em `src/exportacao/parquet.py`.
 
-**Proposta:** deixar Excel como saída básica e permitir ativar Word e mapas separadamente. Calcular as tabelas uma vez e entregar os mesmos resultados em memória aos produtos selecionados. Carregar geometrias somente quando houver mapas solicitados.
-
-**Resultado:** o cálculo de uma tabela não depende da geração do Word ou da disponibilidade da malha. O comando específico de mapas a partir de um Excel continua útil para refazer só a imagem.
-
-**Arquivos envolvidos:** `main.py`, os `gerar.py` dos blocos e a coordenação dos mapas. A matemática das tabelas não muda por essa separação.
+A malha é necessária nos demonstrativos que têm mapas. O comando de reprodução dos mapas do IMRS a partir de um Excel já gerado continua disponível.
 
 ### 2.5. Reaproveitar a formatação azul
 
-**Hoje:** `src/exportacao/excel.py` identifica colunas monetárias e percentuais pelo número da tabela, com regras específicas para 9, 10 e 11. Os demais blocos usam a exportação simples.
+**Implementado no IMRS.** Excel e Word compartilham a definição das colunas monetárias e percentuais. Cada formato preserva seu layout, e a versão Word continua omitindo a coluna IBGE da Tabela 11.
 
-**Proposta:** cada componente informa cabeçalhos, colunas monetárias, colunas percentuais, larguras e linhas de grupo/total. O formatador aplica o estilo existente usando essas informações.
-
-**Resultado:** reaproveitar cabeçalho azul, faixas e destaques nas Tabelas 1 a 12 sem copiar um formatador para cada bloco. Preservar os scripts individuais por componente e os comentários explicativos.
+A aplicação do estilo azul aos demais demonstrativos continua sendo uma proposta de apresentação.
 
 ### 2.6. Enxugar repetições da documentação
 

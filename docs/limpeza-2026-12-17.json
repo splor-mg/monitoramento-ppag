@@ -1,0 +1,728 @@
+{
+  "Date": "2026-12-17",
+  "Root": "C:\\dev\\monitoramento-ppag",
+  "RemovedFunctions": [
+    "carregar_csv",
+    "converter_bases_raw",
+    "converter_para_parquet",
+    "padronizar_colunas"
+  ],
+  "Files": [
+    {
+      "path": "src/preparar_dados.py",
+      "bytes": 173,
+      "sha256": "02de6bd98defaba25365b32be550c4fce8d63403f4b991021fc5981491f7c548",
+      "reason": "Entrada antiga de conversão genérica, sem consumidor na produção"
+    },
+    {
+      "path": "__pycache__/main.cpython-314.pyc",
+      "bytes": 5019,
+      "sha256": "b74cd3431027119b71c720e21dc5eb1ea814e6e4ee12864d67cc5684c206a5fa",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/__pycache__/config.cpython-312.pyc",
+      "bytes": 489,
+      "sha256": "8be848fbf6abe398288c6da6e56532ab44088e9e88a10bb01d685f2d26ea2484",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/__pycache__/config.cpython-314.pyc",
+      "bytes": 505,
+      "sha256": "de14003d03c15e8a062d18e335ef88ab2a6cccae01f4314be5e10509a3f99726",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/__pycache__/imrs_tabela_10.cpython-314.pyc",
+      "bytes": 3960,
+      "sha256": "3c93aba19085e25f0eb95929b83c4cd8ba51fcec6ea09727a8ad7c5e7ac8e07c",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/__pycache__/preparar.cpython-312.pyc",
+      "bytes": 7414,
+      "sha256": "e5cb3627557fd5c9c1d629eb88ec98d1636e586c0223b3e00d9d41b4b4029c32",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/__pycache__/preparar.cpython-314.pyc",
+      "bytes": 7644,
+      "sha256": "2ecabb477ee7a64701ee911d5287842cc03d9b539497e917d49673a123b0b220",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/__pycache__/preparar_dados.cpython-314.pyc",
+      "bytes": 326,
+      "sha256": "6472f12cd1d85ba35038e0f2be15f99e5d9b14d8aae3d8a5ca60c7a5c3a16ce0",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/__pycache__/preparar_imrs.cpython-314.pyc",
+      "bytes": 10069,
+      "sha256": "9ed834156b3d07e08fb1c951ea680b27878c6d36da27228d48bebe42f79765e4",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/__pycache__/preparar_mapas.cpython-314.pyc",
+      "bytes": 5876,
+      "sha256": "601c137dcd38c89b5287a6148c1254815d99a25fb34a4aa76c81dd8886d2629b",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/__init__.cpython-312.pyc",
+      "bytes": 208,
+      "sha256": "0b57f1ffe3b627a7674bc8ff396e2bd84be7d8bb333f86d28bac563d98858e78",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 210,
+      "sha256": "0992a075c34006da05b1fe52fc71ba325eb343d0f0985b875132b221f3c38021",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/gerar.cpython-312.pyc",
+      "bytes": 3609,
+      "sha256": "64517e4a6cc548c011b03b794a148967506552e83d03d221412ec34b4e2ac06c",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/gerar.cpython-314.pyc",
+      "bytes": 4139,
+      "sha256": "d42b7841b9d9a53916be90b60e40a6451e7d6cc0beb5e41a36f61cfc35a31faa",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/grafico_01.cpython-312.pyc",
+      "bytes": 3541,
+      "sha256": "b709b71ac842d077f60d911fa3e07b6d2c5ce44746d45f5c34367bee7d66802f",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/grafico_01.cpython-314.pyc",
+      "bytes": 3622,
+      "sha256": "1d9f300c190b5017aee79a7d5cc434c2620a14523cae5f4df702c3288c7bee19",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/grafico_02.cpython-314.pyc",
+      "bytes": 1643,
+      "sha256": "5391124a9c76c41bf8de0a2f7ec1f8a60a72a317001de766dd706787c699aff4",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/preparar_desempenho.cpython-312.pyc",
+      "bytes": 7753,
+      "sha256": "8e1974e4bd1620591bd4ca5553a8ac2d665b2a3508b8fba7e6748b7edf623435",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/preparar_desempenho.cpython-314.pyc",
+      "bytes": 8141,
+      "sha256": "6fcf5396bb4ea4efe88f01a1d53d9527a9905a27404aab80dd8b518a3679cf2b",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/tabela_05.cpython-312.pyc",
+      "bytes": 2028,
+      "sha256": "97814a136642a826061c8ade92d2591eff97cb2bba88f287c9bb2058c3bcc021",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/tabela_05.cpython-314.pyc",
+      "bytes": 2081,
+      "sha256": "3f4c15a58fd83bc28408a4f662918d344d1890c04a68a72b0adb0d52e2b08cfd",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/desempenho/__pycache__/tabela_06.cpython-314.pyc",
+      "bytes": 1362,
+      "sha256": "6171b91671e2908f78b1a6fe049c91352538f77e997c455af06ba07f2a036571",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/execucao_global/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 214,
+      "sha256": "7c1be946bbf24054842f55619282a13aba7276c031b1e427b4c54b11de0ddb01",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/execucao_global/__pycache__/calculos.cpython-314.pyc",
+      "bytes": 2038,
+      "sha256": "a0cfe481b33f55fbcba59d72f36eac4d89b0667793c6fd8f760b425e81c13d1d",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/execucao_global/__pycache__/gerar.cpython-314.pyc",
+      "bytes": 4129,
+      "sha256": "2857406803466a18de503859fdae2cd9cf5f740f1503392b510cb029f50c1e80",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/execucao_global/__pycache__/preparar_global.cpython-314.pyc",
+      "bytes": 5173,
+      "sha256": "9695a879f6edc8ea50eebe8b161b0fdde4f2ac3456fdb263e8b1ba8684fc6ac3",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/execucao_global/__pycache__/tabela_01.cpython-314.pyc",
+      "bytes": 678,
+      "sha256": "6b622540dd449566fd6bbd861fbe9f048162294de4910bb39541b8e62f19ca33",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/execucao_global/__pycache__/tabela_02.cpython-314.pyc",
+      "bytes": 695,
+      "sha256": "e9d8ec89e9f0de2066a7d1945ee99cb98475609933bd7cc7a1fd3830c56b656f",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/execucao_global/__pycache__/tabela_03.cpython-314.pyc",
+      "bytes": 1668,
+      "sha256": "5add1d34369e1604756baeb8226af9613e6e4e280e8e5eba9789c088268d3aa1",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/execucao_global/__pycache__/tabela_04.cpython-314.pyc",
+      "bytes": 950,
+      "sha256": "cc2b6bed408bc4b701a3092ec8dc77f1e8b85a6c922158b5cf81d148779f634c",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/exportacao/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 215,
+      "sha256": "06ccadf135de1e37dc97f07313249cdac62804d130347b82a99a119c708cd71b",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/exportacao/__pycache__/estilo.cpython-314.pyc",
+      "bytes": 1202,
+      "sha256": "185dd8273f416eb566cfde18d88c0c9fd0f781d2969265bf6efe3c099741aceb",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/exportacao/__pycache__/excel.cpython-314.pyc",
+      "bytes": 6232,
+      "sha256": "0dca318e9b0476028ca4075c9e4a6f65f63153cb1f2b4e000b2ed01b2d04ad34",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/exportacao/__pycache__/word.cpython-314.pyc",
+      "bytes": 7932,
+      "sha256": "5cb37b30632d7f1a62922a56ce6cb6df4096877542263d069a232f2cf7eb3d92",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 603,
+      "sha256": "94a3a25d53e17e406afa5f4f274663e8f88c37c19a8c14a70d81a0d3ece80d85",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/cartografia.cpython-314.pyc",
+      "bytes": 5159,
+      "sha256": "cf1eaa65fc62f2193477ee933f6c0c6c21aacfef8ee5f45ca2d95867a77823d9",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/gerar.cpython-314.pyc",
+      "bytes": 6536,
+      "sha256": "d75380d0ca56bd1592838819fd5ab3bc0dcb02d7adeb4f9182bc3ed29e9e60af",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/mapa_06.cpython-314.pyc",
+      "bytes": 634,
+      "sha256": "0e88d7f48d8f4448af64ca28366e8a81ccef6c50fdb6ca791c0cf3480cb98998",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/mapa_07.cpython-314.pyc",
+      "bytes": 634,
+      "sha256": "80b3496a69c7e2268dee83f0d897a7c1113f110189363eda8bbfce026d6a6089",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/mapas.cpython-314.pyc",
+      "bytes": 3049,
+      "sha256": "0bb487bd53601ca7fde2e4e9454b8189d7242c50af3a0598f2622138e921cca0",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/preparar_imrs.cpython-314.pyc",
+      "bytes": 18098,
+      "sha256": "1aeabe6d46f457f18643e0b131e6614c6e62cdc0b723bf3a0eadc93093efbefd",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/tabela_09.cpython-314.pyc",
+      "bytes": 3712,
+      "sha256": "69947891199f73b57ce69089a7d5f0afe726086c54ca0f74b46fb8c48aa1b41c",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/tabela_10.cpython-314.pyc",
+      "bytes": 2930,
+      "sha256": "ec0de5efb68c0e5d2688ae5153844601aae6b0180b7cbf85a0cd3238f56b9dd8",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/tabela_11.cpython-314.pyc",
+      "bytes": 3265,
+      "sha256": "e650dbb81b3debf6fe338c65f85a76877035970837f189cad184d45f3f6baff5",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/imrs/__pycache__/texto.cpython-314.pyc",
+      "bytes": 6168,
+      "sha256": "5e6bed64e530d95f082f36973867c9717cbaec834da7349fbafcc0ff73b4d7ea",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/pessoal/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 189,
+      "sha256": "69285810573a2d19d744cdba2b28bebc32a6e5c997fd2339b3adc8dab91022fc",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 208,
+      "sha256": "518ad135b2237baf9cbd2e6b7fd527baa24819986119b01a2084d58cd0428a2e",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/cartografia.cpython-314.pyc",
+      "bytes": 6026,
+      "sha256": "adc53d297e7d32fc7904e9a1e072d9587ed63da8451ee503902a42a551ac4226",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/gerar.cpython-314.pyc",
+      "bytes": 5361,
+      "sha256": "17b43ce12243ca875f665211310e21105a7626682a490303e97b29e438f7f060",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/mapa_01.cpython-314.pyc",
+      "bytes": 466,
+      "sha256": "524c877f7edaf13ae672a0121a25b0275e5e42d5ffdf5438173f7bb479899fb3",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/mapa_02.cpython-314.pyc",
+      "bytes": 579,
+      "sha256": "27b889b98cef104621ac0376573c6082c9075de8877c8573fd09d3d99e753e67",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/mapa_03.cpython-314.pyc",
+      "bytes": 579,
+      "sha256": "e028a3d71d8e1007e6c8484eae8fe8995adbbee68bff69d995d4a57827595b5c",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/mapa_04.cpython-314.pyc",
+      "bytes": 590,
+      "sha256": "e17b704041ec0ee7a09b5d8cb89f8b841fd52ccb1f16f251b7f56fcb1cfe1b06",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/mapa_05.cpython-314.pyc",
+      "bytes": 590,
+      "sha256": "58c56e730b662868557b2996e28a240c67b56462041a11ddf0ae46d851e7faab",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/preparar_regionalizacao.cpython-314.pyc",
+      "bytes": 8304,
+      "sha256": "6124cb4a14a765bc4a7cfbf45aba491f78d4a29e46180b86c45d4b7b3b397633",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/tabela_07.cpython-314.pyc",
+      "bytes": 1687,
+      "sha256": "4ffa5e499759c6e24961cdcf17d51195c826bc24d41bad27a03fd4c83186bb53",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "src/regionalizacao/__pycache__/tabela_08.cpython-314.pyc",
+      "bytes": 2235,
+      "sha256": "10a5fa3d262e4cf21f0848cb717bc27201c97a9d0001869289e01fc1f7944da9",
+      "reason": "Bytecode regenerável"
+    },
+    {
+      "path": "graphify-out/.cloud-cta-shown",
+      "bytes": 1,
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/.graphify_analysis.json",
+      "bytes": 14635,
+      "sha256": "74de05bc28f432f31f25d3b3ea0fd52abd04ec3dedf3d78964ea45def0f558e4",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/.graphify_build.json",
+      "bytes": 19,
+      "sha256": "f0b9e1470ed2a6532385ec5028bccec8a2491405bdc961b7b27b1a8acc729629",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/.graphify_partition_cache.json",
+      "bytes": 9476,
+      "sha256": "8e2d3851ce01334d4f34ad7e3e7e9e1d17455580e35dee1eb4da22a33f5842ed",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/.graphify_root",
+      "bytes": 25,
+      "sha256": "32c0bda6b613edd02d424e10daecb533f6fea043580c381b67801c315d50da3e",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/0009feac35447ebb0394aaf7350575660dd3dd37f537b436a818ccb92e286134.json",
+      "bytes": 1164,
+      "sha256": "a305251e59d631473b3f06595537ce189e9474d0f6cd0350c163449c9966363e",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/04090f49dd2850dbdf113a9b5dd18ad3effdfef08818ca8c4d148432eb99e2d5.json",
+      "bytes": 6392,
+      "sha256": "326790542d580c65219ab437aef257b992cd35228d4e9b66e962fe6c8e4feb45",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/08b7762c294b09610fd785e421c42a827ed3bf8b8c2c7ab0a0d6762db701ae00.json",
+      "bytes": 17035,
+      "sha256": "020b362e74000101dbb09e7f887db8d740ae9ba1c656f6ae078364a4ef366115",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/0ceb45783313aaeae699c014a77e807455cb9a3b2d46c4127fa04095b307386e.json",
+      "bytes": 707,
+      "sha256": "a4b6ca2e6583dc98366396292617608423f06819b36966c21ef35e41258ae47d",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/0d8fee76130f89bd2da0738238d9273f6e84ab4071281c0a8eaddf959729f410.json",
+      "bytes": 677,
+      "sha256": "d4e453be085d8390c8fd5c03910481d0b0364d7c76085cf151fc7bd83b529cb4",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/13ac3664eacd452bdda4644beb38c856a9aef1b7c2936ca954a72a539b161ddd.json",
+      "bytes": 74,
+      "sha256": "436b073b1a2c5e3a10ba314bda87a18b7fe7deedf14c79b99583a5b4457f9e52",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/2446a2192f9e2aef4de29489e0d836ccc21e84c96793c452c4efee1c01627811.json",
+      "bytes": 11461,
+      "sha256": "61b005687cb8f399f6457a27144d89cc31d7c57af373965786c8aea06f5011ee",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/2b8661af8ab17f35317cf0d8c916403d1ae10a2f7d0bdbe1691f4f986ec5aea4.json",
+      "bytes": 2751,
+      "sha256": "47225ef308b016e41190fcac50fa4d8b76b0f1d69e2d5833ac1bfa15b95fd5cc",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/2c6b927a03122869ea475374a24d146aa2a5419f004a5f9111626dd70fec10e9.json",
+      "bytes": 2757,
+      "sha256": "ba15027d04dc7af7276f8ccba29096b9bfcbe29aae7faef976f24ce18f9508a2",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/35b9e69e3e768923caa26d6d02a96dd77fafb1edb62f44133ec961eadc17fb81.json",
+      "bytes": 2156,
+      "sha256": "2057aeb52391783fc0490a59fa39b118d5f66ebd3589e52f0fb877de48a975f0",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/425e41f1dbfd5befd05c785a1223cf82e13cf38cedf985cdb46b49fe2a25a661.json",
+      "bytes": 1926,
+      "sha256": "b07fec7c2079b435b2e4013fce8f35c2f1eac6910bc13a836b2fc94f63a92bcd",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/47f0fd55954820c74c3ce57b8ea3e79ca02228df3452efc1ddb75b8a0b062ce4.json",
+      "bytes": 12095,
+      "sha256": "cedb3533e8a3f65f439b03c34851e9e4e8171b144bee78d2bb64712e5547d6e2",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/4a279a54a7a0df57d6ce0dfadf0ecb93d603fad18e2f3fbee32bb576f513d64d.json",
+      "bytes": 10035,
+      "sha256": "e68dc24be8dc886b600e049818df36543370c69cd740f3a53ee13803d708044e",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/4fa02068d9635584e30412ccee49d1014ff314ac41c6d81589493c8f024e4936.json",
+      "bytes": 6561,
+      "sha256": "75e9d1cacec39d406ed92004c3a1737b4ed7e3653fa3e9b11361175d3f2d5151",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/517426d14a309d2eb1ff0d0e39a74d3b1c740a3c3d2af307ab62271087eaf1ad.json",
+      "bytes": 10697,
+      "sha256": "30669e03073f45eb4babfe738e0a2063323ae2ebf2b75b673ac4dc698ee8ed0e",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/53bfead93ac84e460021e1c75b75ece5218db68af83c604814dd91e9cdffc511.json",
+      "bytes": 2147,
+      "sha256": "e86d7eed34b50b8b99c5fc4ce498ccc2e3f7d7b2e92db759f85e593d7ce48f49",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/5bbdf85c75499bee81556361b68708488f33122ac0159b083bd0a800713cbdd2.json",
+      "bytes": 17843,
+      "sha256": "1b9446ddd44e479d0f38a86eb63e6d23421f7b93792b77fee7779c7232881ec7",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/682904c72b3dc5d2dcffe6e44b75d465766a85e67f51c211a9a7ed7acf55ddae.json",
+      "bytes": 15344,
+      "sha256": "75f6dd89210870aa909050a5244d91cb443a50978a6bc6c4cf5c6fb9a9a455a2",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/6be23aa15c76013b8404a0f964b6d13c9c4bf900385e0990acbd7b049be9b99b.json",
+      "bytes": 3120,
+      "sha256": "c45cf76502b807b6736f9ed716ad6423114cf6bd3dfb13547c3ba806e5b2fd80",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/6dfb6f01278c0ddfa162486f635ffb566e5256e301c08884ebe19c0bd379bac4.json",
+      "bytes": 668,
+      "sha256": "b6971fca809814d3394122e6eab235faea42d7257facc0d928d4f53fc3164cfe",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/6ebccbb92c1d0b3e3112474053194599a9edc939b806885e6f2c28574f2fef16.json",
+      "bytes": 20913,
+      "sha256": "5c5a8713345e53f24568525e0dc79d721ba242f2bd638a72b2650991c068a9cb",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/70a4aefccaedd571bb8db3485ec5a1d44ac5dca4ea895e487a01636eb1edf366.json",
+      "bytes": 2306,
+      "sha256": "160c308e4bf1a4efdc1e5da76efe102ced6c05c9b88cec1d53377fcb5fee2d15",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/74543da6a232545cbe11517fc1aa2ae7893fe494a3b9abb143c531ab9a0f43dd.json",
+      "bytes": 31827,
+      "sha256": "0c4658f6574cb9b08257a85df7addad310004ef528eb481a447ac7de63438153",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/7c494842b46f620fa6e1df8f60fce5b6cdada4e74cc911efec96342619098bc6.json",
+      "bytes": 9476,
+      "sha256": "0edd64a9b44bf9332fb6f94b410cd64437e5c8d9e4a64b11d78285d0972bc2a7",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/8217c9614b9a5b62477c176498ea41462a5031ec3f5581cb128b5458b789fdf1.json",
+      "bytes": 690,
+      "sha256": "d515b7b16d4ea2b32c907aeb19d2929918c5b8679b41321cb08764da5b111d0f",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/82b789390e2fd90253d195e4c8fbc4126a7cdea869cd108d72e9f5c689877ba4.json",
+      "bytes": 74,
+      "sha256": "436b073b1a2c5e3a10ba314bda87a18b7fe7deedf14c79b99583a5b4457f9e52",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/83686f2b0af377e2e37ec32253dd52dc1f5b5a10bad4a63449de039935816681.json",
+      "bytes": 9568,
+      "sha256": "dc8817926651d7d9488149521eb6912759b28f1b64eab7bf60debab12ebc9efd",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/87ba1f0f82b7b4ea5d9ee31f99cd7ff4b81b0eeb383b7800b1fecc8d67f9addd.json",
+      "bytes": 59098,
+      "sha256": "3aef56602d97d4ad80d5fe00c9e2f5ee4626d754e1ed0bb87c2efe2720ebf724",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/8d8b392591b0cd8be017d6d5f7008c41f8adf423e59c50bf34c6208c5ce9ef4b.json",
+      "bytes": 2305,
+      "sha256": "e9250bc9260548b243648cd1a5f23403b5454aea41647706cafbd7bf68c5b705",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/900b0106a53dc966a6d031c4b39721e742c6f95939d1101ad94a8b627bb53e0c.json",
+      "bytes": 7861,
+      "sha256": "d3be85e3bc3bf3ef359f1734b1538bbb01c72a0230cfa9acb65786b05177b597",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/95f76a70866dad909c0042428641bddf2dce4e5aa170b75f6cb168fca6db2392.json",
+      "bytes": 4719,
+      "sha256": "48703e1632ee08a360b5b149a35f911c1f7d7c2f085f95a9368b8b3081cc0239",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/9860ae9bd74385f1f75ed9f1d4d3974a04094ddc2d90f6b96140fd75b4320d42.json",
+      "bytes": 19271,
+      "sha256": "3105942d5151bb7fefc9d3aa4503eff7c9f55fd698e23cf25dcfa71cecf104f3",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/9a98a78cb19c16befc12b229954f774708582b003e3bf21c253b65bd5f744077.json",
+      "bytes": 2153,
+      "sha256": "3efecc6013896bd8b3d14e872edbf6f1d204f3492fe0e993f774433e92564e7e",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/9f8db12b2203d7b27d724ced19e6ef10e91498e0e36fa2e723c8d366c0084b3d.json",
+      "bytes": 24906,
+      "sha256": "5fcaf864e848e5a7df8d32893fa7b81a96a883f8b357a10bcdca79f8854aa345",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/a56adafce0091623c73c278000f421b01410ec12e1ea4700115f4971926a13ff.json",
+      "bytes": 11268,
+      "sha256": "d0622dfdba9f1650e98a66f3b7ce345482079adcaa1afddfd4f77b6c3b339410",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/b645b67d98dcbb5d69e27c0711e27c29d2228db04af51f52fedf2dd56d13f9ee.json",
+      "bytes": 5709,
+      "sha256": "f2916b3b6d9f5348918ad894fede0ef544402a2aa325b024c658698ffce90a9d",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/b7d58e78708d4abcbee12407b49d76080cd275676398d977009776b671872175.json",
+      "bytes": 13503,
+      "sha256": "1e8bc0c216dce3a257fa107bcc037707a415e3fece18efe685145101be946a0e",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/ba3e2c64b83698c9d29db3a025e6208273a0395e82a6471ee4038c37696f5f74.json",
+      "bytes": 711,
+      "sha256": "1f457b4ea871eddf34884492d3761f93876ae241df07d24a39b5ed12bf0871c8",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/baa22e357cc89cc3bd6a7e911fea6cd61abff184e3a83521b7bc33a81f842440.json",
+      "bytes": 10593,
+      "sha256": "8850cc7b07a970c881f1b98d3c7703482977f12bc103d4430e056cb025a83630",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/be857b7da177c9bb69a5b8a2f7a7ab555faedaa9d51f7a3edd8b2da8a7a8ba68.json",
+      "bytes": 3592,
+      "sha256": "421b298e6de988aca1c014cdd257a8f942fcd796dd4b77bb8c238a3e09307c29",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/ce845e4f2375d105f47b295e5e8c573d05aac0b3432e499e3badb8c2db6ee439.json",
+      "bytes": 2152,
+      "sha256": "09358f1ad35ca65198bfcdbbaec9a3bbca2f5c4003b30bd153ea1296f7e4c641",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/d38d971c8fc15361e35d97d45ee7c28468ba5fd641d3e701fc0e5a04c749fcc2.json",
+      "bytes": 5608,
+      "sha256": "d93bfa7387a358a18650bdebbbdc9d32e91d3eb73e3efe3fee598d7906ed479e",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/d78dda0846458fc8f57ed7ae460b33a4afcc2d2f1196f4273ac992c97ba0d1e9.json",
+      "bytes": 27765,
+      "sha256": "423342353b53d060717c8e449a344d953cd340213e7461258fe396d27c3af7e7",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/dfebf0a5b2c95aeb32f5b56dc5ae20cf7033be5edaa2e23fdda887581c628d88.json",
+      "bytes": 890,
+      "sha256": "fdbc28bc41ba0e80e16aa65353e28a2f5dea7e9c7981a1fb0d1bd918ebb4eca3",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/e6a0d42db2ee96acecf6d380bf0c20fc0872a75ab96e33293e8ac3c166d84b6b.json",
+      "bytes": 2282,
+      "sha256": "19e9db9085b26339001e6451f35533e6cd96a6f298f6b48215756e98d20f021d",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/e71118870e5efb3b03fe493fc941305d5e0a359273fd750bf231916c18f58659.json",
+      "bytes": 17100,
+      "sha256": "6553e005f1289eb3cba25ca0bbc5ad2ece065bc2990266eb564a7ced5be0d0bb",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/e8223a771f14e7d32ebaa37c938131fe9cbce066b0a24633e55eed9ea4b5a227.json",
+      "bytes": 10210,
+      "sha256": "98a2146c308ccb9ce3b8b91ff236a6ab3886ac27854bebfe3326fe19c1ad7d57",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/f362c190d6dc2fe8dbc5c307699db165ed41d1b206e1c6dec3bcc7c680af9a82.json",
+      "bytes": 2157,
+      "sha256": "d93e6f0118a770b4c38cce54aa5438ff9d9ebc4d7b4257c92158f32f4d9c0427",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/f480462733571b64b4d268b0b84cd0e3dea36ee6a46e3b59eab59de04e600e33.json",
+      "bytes": 17443,
+      "sha256": "da3380a404daee02c55f60a51919ff093bcb6dccf97657ac927316b344ca6daf",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.118-s53-gd93bdf18e146/ff27758635e7bf52f7ee4380ee31651a103a21fb60f7713af8832df274f4f688.json",
+      "bytes": 7526,
+      "sha256": "7c2b0e1d9966445e2008a00a8b562ca748bc6452a1b8bb4b72379d4aeb74208b",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/last_query_stamp",
+      "bytes": 18,
+      "sha256": "ba8a41ddaf213c09fcec8ccb4d3d7b17c3c9c82a08d1417d1867ddd82cc4ae5e",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/cache/stat-index.json",
+      "bytes": 16376,
+      "sha256": "f67c1a606e242b7c97f52fa4606a977bb386879bef5da46503049969bdc9a738",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/CALLFLOW.html",
+      "bytes": 142356,
+      "sha256": "c4d9d3a8372b74b3866505943f95f999481cd43763ea1d30d2796ef23c116333",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/graph.html",
+      "bytes": 276324,
+      "sha256": "d28d5dbb438f25f0bca87599ac972bcf22e88a6b308e490763da48be15d7ec39",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/graph.json",
+      "bytes": 231099,
+      "sha256": "3afa342c5e1371dba8f6ffcdc4d3f19668f52ca8b51147b05add25a71f3d8be2",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/GRAPH_TREE.html",
+      "bytes": 36589,
+      "sha256": "4de175db99fe1b3aec06b1f1501cb21e4464f7de448d42a8d8d70d7b011a8e6f",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    },
+    {
+      "path": "graphify-out/manifest.json",
+      "bytes": 10912,
+      "sha256": "209ff5b93a56e62b375d4175f0666cc94c77a8878c5a64f304ecb21ed67a5149",
+      "reason": "Análise Graphify gerada antes da limpeza; pode ser refeita"
+    }
+  ],
+  "DeletedBytes": 1385656,
+  "Validation": "passed: 33 tables + 3 IMRS calculation memories exactly equal; 86 protected files unchanged; all current Python modules imported"
+}

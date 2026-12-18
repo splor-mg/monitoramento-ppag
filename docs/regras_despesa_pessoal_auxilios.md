@@ -8,15 +8,15 @@ Apresentar a programação anual e o realizado acumulado de pessoal e auxílios 
 
 ### 2.1. Bases e valores considerados
 
-Usar o QDD Fiscal para a programação anual e a execução do SIAFI para o realizado acumulado. Reutilizar o cadastro de ações do SIGPlan para identificar o Setor de Governo.
+Usar o QDD Fiscal para a programação anual, o CSV exportado do BO para o realizado acumulado e o cadastro de ações do SIGPlan para identificar o Setor de Governo.
 
 | Base | Variáveis de origem | Uso |
 |---|---|---|
 | `data/raw/planejamento/BASE_QDD_FISCAL.xlsx`, aba `BASE_QDD_FISCAL` | `ANO`, `COD_UO`, `AÇÃO`, `GRUPO_DESPESA`, `ELEMENTO_DESPESA`, `IPU`, `VALOR FINAL (R$)` | Programado anual, classificação das despesas e chaves de vínculo ao setor |
-| CSV de execução do SIAFI | `ano`, `mes_cod`, `uo_cod`, `acao_cod`, `grupo_cod`, `elemento_item_cod`, `ipu_cod`, `vlr_liquidado` | Realizado mensal, classificação das despesas e chaves de vínculo ao setor |
+| `data/raw/monitoramento/despesa_de_pessoal_executada_<ano>.csv` | `Ano de Exercício`, `Mês - Numérico`, `Unidade Orçamentária - Código`, `Projeto_Atividade - Código`, `Grupo Despesa - Código`, `Elemento Despesa - Código`, `Procedência - Código`, `Valor Despesa Realizada` | Realizado mensal, classificação das despesas e chaves de vínculo ao setor |
 | Cadastro de ações do SIGPlan já disponível | `Ano Monitoramento`, `Código da Unidade Orçamentária Responsável pela Ação`, `Código da Ação`, `Setor de Governo` | Correspondência entre exercício, UO, ação e setor |
 
-O CSV conferido está em `dados-siafi-2026-main/data/execucao.csv/execucao.csv`. Seu campo `vlr_liquidado` corresponde a **Valor Despesa Realizada** no BO analisado. O **Relatório BO 1** da planilha manual permanece como referência de conferência, sem ser somado novamente ao SIAFI.
+Na conferência com a base bruta do SIAFI, `vlr_liquidado` correspondeu a **Valor Despesa Realizada** no BO analisado. A planilha manual e a base bruta do SIAFI servem para conciliação. A execução do gerador vem da exportação do BO.
 
 O valor programado é anual. O realizado acumula os valores mensais de janeiro até `2 × bimestre`, no mesmo exercício. **Total Prog. Inicial Desp. Pessoal e Auxílios** do SIGPlan é programação do período, portanto não substitui o programado anual do QDD.
 
@@ -33,15 +33,15 @@ O valor programado é anual. O realizado acumula os valores mensais de janeiro a
 | elemento_despesa | texto | Elemento da natureza de despesa; o código `34` identifica Outras Despesas Decorrentes de Contratos de Terceirização |
 | ipu | texto | Identificador de Procedência e Uso; códigos `7` para Auxílios e `9` para Precatórios e Sentenças Judiciais |
 | programado_anual | decimal | Soma elegível de VALOR FINAL (R$) do QDD, correspondente a A |
-| realizado | decimal | Soma elegível de vlr_liquidado do SIAFI até o bimestre, correspondente a B |
+| realizado | decimal | Soma elegível de Valor Despesa Realizada do BO até o bimestre, correspondente a B |
 
 As correspondências entre os nomes originais e os nomes padronizados estão no [dicionário de dados](dicionario_dados.md).
 
 ### 2.3. Chave e vínculo ao Setor de Governo
 
-Identificar a ação pela combinação **exercício + UO responsável pela ação + código completo da ação**. Usar `ANO + COD_UO + AÇÃO` no QDD e `ano + uo_cod + acao_cod` no SIAFI. Padronizar os códigos nas bases antes do cruzamento.
+Identificar a ação pela combinação **exercício + UO responsável pela ação + código completo da ação**. Usar `ANO + COD_UO + AÇÃO` no QDD e os campos de exercício, unidade orçamentária e projeto/atividade no BO. Padronizar os códigos nas bases antes do cruzamento.
 
-No repositório atual, obter o setor em `data/raw/monitoramento/<bimestre>bim/acoes_monitoramento.txt`. Usar **Ano Monitoramento**, **Código da Unidade Orçamentária Responsável pela Ação** e **Código da Ação** para formar a correspondência com **Setor de Governo**. Validar uma única correspondência por chave e identificar despesas sem setor antes da consolidação.
+No repositório atual, obter o setor em `data/raw/monitoramento/<bimestre>bim/acoes_monitoramento.txt`. Usar **Ano Monitoramento**, **Código da Unidade Orçamentária Responsável pela Ação** e **Código da Ação** para formar a correspondência com **Setor de Governo**. Validar uma única correspondência de setor por chave. Uma despesa elegível sem setor ou uma chave ambígua interrompe a geração.
 
 Várias linhas financeiras podem pertencer à mesma ação. Somar seus valores; a unicidade exigida é a do cadastro usado no vínculo, para que o cruzamento não multiplique despesas.
 
@@ -59,7 +59,7 @@ O teste `IPU diferente de 9` pertence à primeira condição. As condições de 
 
 ### 3.2. Elemento e item da despesa na execução
 
-Derivar o elemento a partir de `elemento_item_cod` antes de aplicar o recorte:
+O BO fornece o elemento e o item em colunas distintas. Na conferência com a base bruta do SIAFI, derivar o elemento de `elemento_item_cod`:
 
     código com até dois dígitos: elemento = código; item = 0
     código com mais de dois dígitos: item = dois últimos dígitos;
@@ -91,11 +91,11 @@ Usar o valor anual integral, sem dividir pelo número de bimestres e sem somar V
 
 ### 4.3. Cálculo do Realizado (B)
 
-Selecionar `ano` igual ao exercício e `mes_cod` de 1 até `2 × bimestre`, inclusive. Derivar o elemento, aplicar o recorte do item 3.1 e vincular ao setor. Agrupar por `setor_governo` e calcular:
+No BO, selecionar o exercício e confirmar a presença dos meses de janeiro até `2 × bimestre`, inclusive. Aplicar o recorte do item 3.1 e vincular ao setor. Agrupar por `setor_governo` e calcular:
 
-    realizado do setor (B) = soma de vlr_liquidado elegível do setor no período
+    realizado do setor (B) = soma do Valor Despesa Realizada elegível no período
 
-Somar os valores mensais uma vez. Usar `vlr_liquidado`, sem acrescentar `vlr_liquidado_retido` ou os campos de empenhado e pago.
+Somar os valores mensais em centavos. As colunas de despesa empenhada e liquidada do BO ficam fora da soma.
 
 ### 4.4. Cálculo da Análise Vertical (C)
 
@@ -135,15 +135,18 @@ O traço do exemplo representa taxa nula, pois A é zero. A linha **Despesa de P
 
 ## 5. Fechamento
 
-Conferir A total com a soma elegível do QDD e B total com a soma elegível do SIAFI no período, separadamente. O vínculo ao setor deve preservar essas duas somas. A soma das análises verticais deve ser 100% quando o realizado total for diferente de zero.
+Conferir A total com a soma elegível do QDD e B total com a soma elegível do BO no período, separadamente. O vínculo ao setor deve preservar essas duas somas. A soma das análises verticais deve ser 100% quando o realizado total for diferente de zero.
 
 Na conferência das bases de 2026, todas as despesas elegíveis do QDD e do SIAFI de janeiro–junho encontraram setor no cadastro das 1.007 ações do 3º bimestre. O recorte produziu os mesmos totais no SIAFI e no BO:
 
 | Período | Realizado de pessoal e auxílios |
 |---|---:|
+| Janeiro–fevereiro de 2026 | R$ 13.377.900.506,03 |
 | Janeiro–abril de 2026 | R$ 27.768.088.568,47 |
 | Janeiro–junho de 2026 | R$ 42.134.016.740,27 |
 
-## 6. Pendência da referência manual
+## 6. Conferência com as planilhas manuais
 
-A correspondência de `ipu_cod` com **Procedência - Código** foi conferida nas bases analisadas. A regra de cálculo inclui o elemento 34 conforme o item 3.1; ainda falta conferir como esse elemento foi tratado nas tabelas dinâmicas da referência manual.
+O programado anual de 2026 fecha em R$ 94.869.112.792,00. No 1º e no 3º bimestre, o realizado por setor fecha com a aba final da Tabela 12. No 2º, a exportação atual e a aba bruta **Relatório BO 1** fecham em R$ 27.768.088.568,47. A aba final da planilha manual apresenta R$ 27.757.607.857,23. A diferença de R$ 10.480.711,24 está em Planejamento e Gestão, Polícia Militar do Estado de Minas Gerais e Tribunal de Justiça.
+
+O recorte inclui o elemento 34 como condição própria. Nas bases dos três primeiros bimestres de 2026, essa condição não acrescentou linhas elegíveis além das condições de grupo e IPU.
